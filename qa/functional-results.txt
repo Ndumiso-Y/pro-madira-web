@@ -1,6 +1,6 @@
-2026-10-25T15:13:57.715Z  http://127.0.0.1:4311/
+2026-10-25T17:02:49.812Z  http://127.0.0.1:4311/
 
-PASS  All images load (1440)  — 20 images
+PASS  All images load (1440)  — 22 images
 PASS  Every <img> has an alt attribute  — 0 missing
 PASS  No failed network requests
 PASS  No console errors

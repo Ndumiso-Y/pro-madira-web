@@ -198,15 +198,30 @@ address { font-style: normal; }
   position: absolute; z-index: 1; left: 30.8vw; bottom: 2.1vw; width: var(--vis-w);
   isolation: isolate;
 }
+/* profile-cover flame artwork; its tip (90.6% across, at the bottom) sits behind the cab */
 .hero__flame {
-  position: absolute; z-index: -1; left: -8.5%; width: 55.3%; height: auto;
-  bottom: calc(var(--vis-w) * .085);
+  position: absolute; z-index: -1; left: -22.8%; width: 66%; height: calc(var(--vis-w) * .66 * 832 / 674 * .75);
+  bottom: calc(var(--vis-w) * .12);
+  filter: drop-shadow(0 18px 24px rgba(120, 70, 10, .18));
 }
-.hero__machine { position: relative; width: 100%; height: auto; -webkit-box-reflect: below -6px linear-gradient(transparent 72%, rgba(255, 255, 255, .14)); }
+.hero__machine { position: relative; z-index: 2; width: 100%; height: auto; filter: contrast(1.03) saturate(.95); }
+/* wet-ground reflection of the same photograph, softened and faded */
+.hero__reflection {
+  position: absolute; z-index: 0; left: 0; top: calc(100% - var(--vis-w) * .014); width: 100%; height: auto;
+  transform: scaleY(-1); opacity: .3; filter: blur(1.6px) saturate(.8) brightness(.92);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 38%); mask-image: linear-gradient(to top, #000 0%, transparent 38%);
+  pointer-events: none;
+}
+/* contact shadow under the carrier wheels + soft ambient occlusion under the whole rig */
+.hero__visual::before {
+  content: ""; position: absolute; z-index: 1; left: 3%; width: 46%; bottom: 0; height: calc(var(--vis-w) * .018);
+  background: radial-gradient(closest-side, rgba(10, 11, 12, .6), rgba(10, 11, 12, 0));
+  filter: blur(2px);
+}
 .hero__visual::after {
-  content: ""; position: absolute; z-index: 0; left: 2%; right: 4%; bottom: -3%; height: 16%;
-  background: radial-gradient(closest-side, rgba(16, 17, 19, .45), rgba(16, 17, 19, 0));
-  filter: blur(4px);
+  content: ""; position: absolute; z-index: 1; left: -2%; right: 2%; bottom: calc(var(--vis-w) * -.02); height: calc(var(--vis-w) * .07);
+  background: radial-gradient(closest-side, rgba(16, 17, 19, .32), rgba(16, 17, 19, 0));
+  filter: blur(6px);
 }
 
 /* Glass capability panel */
@@ -459,10 +474,12 @@ address { font-style: normal; }
   .hero__tagline { display: none; }
   .hero__visual { --vis-w: 108vw; position: relative; left: auto; right: auto; bottom: auto; margin: 36px 0 0 -6vw; width: var(--vis-w); }
   .hero__flame {
-    left: 40%; width: 34%; bottom: calc(var(--vis-w) * .08);
+    left: 6.2%; width: 34%; height: calc(var(--vis-w) * .34 * 832 / 674 * .75); bottom: calc(var(--vis-w) * .12);
     -webkit-mask-image: linear-gradient(to top, #000 30%, transparent 62%); mask-image: linear-gradient(to top, #000 30%, transparent 62%);
   }
-  .hero__mountains { object-position: 62% 100%; }
+  /* stacked layout: shift the photographic ground so its horizon meets the rig's wheels */
+  .hero__mountains { top: auto; height: calc(100% + 160px); object-position: 62% 100%; transform: translateY(var(--ground-shift, 0px)); }
+  .hero { --ground-shift: calc((100vw - 700px) * .2 + 46px); }
   .hero__watermark { top: 120px; height: 220px; right: -40px; }
   .hero__swoosh { width: 48vw; height: 12vw; }
   .cap-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 6px 0; }
@@ -489,14 +506,14 @@ address { font-style: normal; }
   body { font-size: 15.5px; }
   .site-header__bar { padding-left: 14px; }
   .brand img { height: 50px; }
-  .hero { padding-top: calc(var(--header-h) + 32px); }
+  .hero { padding-top: calc(var(--header-h) + 32px); --ground-shift: -45px; }
   .eyebrow { letter-spacing: .26em; }
   .hero__eyebrow { font-size: 10.5px; }
   .hero__title { font-size: clamp(34px, 10vw, 44px); line-height: 1.05; }
   .hero__lead { font-size: 16px; }
   .hero__actions .btn { flex: 1 1 auto; }
   .hero__visual { --vis-w: 104vw; margin: 36px 0 0 -2vw; }
-  .hero__flame { left: 38%; width: 40%; }
+  .hero__flame { left: .8%; width: 40%; height: calc(var(--vis-w) * .4 * 832 / 674 * .75); }
   .hero__watermark { display: none; }
   .hero__rocks { width: 1000px; }
   .hero__swoosh { width: 70vw; height: 18vw; }

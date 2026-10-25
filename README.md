@@ -18,7 +18,7 @@ npm run qa:test        # 56 functional / a11y / overflow / contrast checks in Ch
 npm run qa:screens     # screenshots at 1440, 1024, 768, 390 into qa/screenshots/final
 ```
 
-`npm run assets` regenerates the web images and hero terrain. It reads the prepared asset folder
+`npm run assets` regenerates the web images and the hero photo layers. It reads the prepared asset folder and the business profile PDF
 read-only (override the path with `PM_ASSETS`) and writes new files only into `src/assets/`.
 
 ## Layout
@@ -29,7 +29,7 @@ read-only (override the path with `PM_ASSETS`) and writes new files only into `s
 | `src/css/styles.css` | Tokens, components, responsive rules |
 | `src/js/main.js` | Mobile menu, scroll-spy, header state, non-sending form preview |
 | `src/assets/img` | Optimised WebP derivatives (prepared filenames + width suffix) |
-| `src/assets/svg` | Generated decorative hero terrain (illustration, not photography) |
-| `scripts/` | Image pipeline, terrain generator, build check, static server |
+| `src/assets/img/*-hero-*-profile-*` | Hero photo layers cut from the business profile (`scripts/build-hero-photo.mjs`) |
+| `scripts/` | Image pipeline, hero photo-layer builder, build check, static server |
 | `qa/` | Playwright capture, comparison and functional test scripts + results |
 | `docs/` | Playbook records: reference lock, tokens, asset manifest, diff log, content register |

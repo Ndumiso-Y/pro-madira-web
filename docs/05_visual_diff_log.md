@@ -47,3 +47,42 @@ Remaining visible differences:
 1. **Background realism:** photographic mountains and rubble in the mockup vs stylised SVG illustration (truthful substitute).
 2. **Machine:** side profile of the company's real rig vs the mockup's dramatic 3/4 render; no wet-ground reflection of comparable richness.
 3. **Logo wordmark** reads smaller at header size (original proportions kept). Hero is ~40 px taller than the mockup at 1440.
+
+---
+
+# Hero realism refinement (owner request, 25 Oct 2026)
+
+Scope: hero background, rocks, flame and machine integration only. Rollback tag: `checkpoint/before-hero-realism`.
+Captures: `qa/screenshots/hero-before/`, `qa/screenshots/hero-after/` (+ `compare-{1440,1024,390}-mockup-before-after.jpg`).
+
+## Inspection: what was illustration vs photograph (before)
+| Layer | Before | After |
+| --- | --- | --- |
+| Mountains, mist, wet ground | Procedural SVG (illustration) | Profile-cover / page-6 cliff photography + mist, wet ground from the cover |
+| Foreground rocks | Procedural SVG polygons | Cover rubble photography, masked and tiled |
+| Brand flame + silver ribbon | Inline SVG gradients | Golden flame cut from the profile cover (unaltered pixels); shaded metallic silver ribbon |
+| Drill rig | Company photo cut-out (only photograph in hero) | Same photo; leftover studio floor removed; reflection, contact shadow, ambient occlusion |
+
+No high-resolution or vector flame source exists in the project. The profile PDFs embed a single ≈1055×1491 raster per page,
+and the transparent logo holds only the small flame mark. The cover raster is therefore the best available source.
+
+## Passes
+| # | Difference | Fix | Result |
+| --- | --- | --- | --- |
+| 1 | Machine sat on a flat white studio plate; floor looked pasted | Second, floor-zone-limited background key in `build-images.mjs` | Wheels stand on the photographic ground ✓ |
+| 2 | Wet-ground horizon sat behind the rig's cab, so the rig floated on rock | Horizon raised (430→398), ground feathered | Rig grounded ✓ |
+| 3 | First silver ribbon read as a pipe, not the brand ribbon | Rebuilt as the Phase 1 crescent with metallic gradient and specular edge | Brand silhouette restored ✓ |
+| 4 | Photo flame read as narrow vs mockup | Flame 64–66% of rig width, rendered at 75% height (the mockup's broader ribbon) | Closer silhouette; very slight vertical compression |
+| 5 | 768/390: cliff layer showed a hard top-left block; ground horizon fell below the rig | Feathered cliff edges; per-breakpoint `--ground-shift` puts the horizon 17–46 px above the wheels at 360–1023 px | Rig grounded on tablet and mobile ✓ |
+
+## Evaluation against the mockup (1440)
+1. Photographic realism: rocks, cliffs and wet ground are now photographic texture, with no polygons.
+2. Flame dimensionality: real folds, highlights and gradients from the brand artwork. Softer than the mockup because of its low source resolution.
+3. Rocks / mountains: natural mineral texture. Cliffs are lighter and mistier than the mockup's dramatic peaks.
+4. Machinery integration: contact shadow, soft reflection and occlusion. The side-profile angle stays (factual photo).
+5. Lighting: neutral diffuse light on backdrop and rig. The mockup's warm rim lights and headlamp glow are not reproduced.
+6. Depth: three planes (cliffs, ground, rubble foreground) plus mist.
+7. Brand fidelity: the flame is the owner-approved profile artwork itself.
+8. Mobile: the rig sits on wet ground with rubble below the panel.
+
+Regression: below the hero, 0 px differ from the Phase 1 full-page capture at 1440 and 390 (page heights identical). 56/56 functional checks pass.

@@ -18,13 +18,14 @@ subtle logo watermarks · section order (header → hero → capability panel �
 ## Allowed substitutions (applied and recorded)
 | Mockup element | Implementation | Reason |
 | --- | --- | --- |
-| Photographic mountains, mist, wet ground, rubble | Generated SVG illustration (`scripts/generate-terrain.mjs`) | No verified landscape photography exists; illustration claims nothing documentary |
+| Photographic mountains, mist, wet ground, rubble | Backdrop photography cut from the owner-approved business profile (cover, p.6) via `scripts/build-hero-photo.mjs` (refinement, 25 Oct 2026; replaced the Phase 1 SVG) | Brand artwork; used as atmosphere, not as a real site |
 | 3/4-view red drill rig on wet ground | Side-profile cut-out of the company's own red drill rig, white studio background keyed out | Only the company's real machine may be shown. Source scene matches `source-photos/tmm/…-tmm-red-equipment-01.jpeg` |
 | AI-generated service card photos (miners in PPE, underground duct, branded overalls) | Genuine company photos: red drill rig, workshop welding, yellow ducting stock, forklift operations | Mockup imagery is not company evidence |
 | "People \| Equipment \| Productivity" | "People \| Equipment \| Solutions" | Profile wording |
 | "Reliable solutions / stronger mines" | "Mining / a brighter / tomorrow" | Profile tagline (p. 2) |
 | Panel descriptions (e.g. "alternative spares for leading OEMs", "on-site and remote support") | Profile-based descriptions | Unsupported claims removed, see `content-register.md` |
 | "Learn More" play-button icon | Down-arrow in the same circular frame; scrolls to About | A play icon implies a video the button does not open |
+| Mockup flame | Golden flame cut from the profile cover + shaded silver ribbon | Uses the approved brand artwork itself |
 
 ## Known conflicts / pending
 - The original logo's flame mark is tall relative to its wordmark, so at header height the wordmark renders smaller than in the mockup. Logo proportions were preserved, not redrawn.

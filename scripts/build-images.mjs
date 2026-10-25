@@ -95,6 +95,28 @@ async function hero() {
     if (y > 0) stack.push(i - W);
     if (y < H - 1) stack.push(i + W);
   }
+  // Second pass for the warm-tinted studio floor trapped between wheels and hoses.
+  // Limited to the floor zone so the light boom rails higher up are never touched.
+  const FLOOR_Y = Math.floor(H * 0.55);
+  const isFloor = (i) => {
+    const r = data[i * 3], g = data[i * 3 + 1], b = data[i * 3 + 2];
+    const mn = Math.min(r, g, b), mx = Math.max(r, g, b);
+    return mn >= 150 && mx - mn <= 42;
+  };
+  for (let i = FLOOR_Y * W; i < n; i++) if (bg[i]) stack.push(i);
+  const seen = new Uint8Array(n);
+  while (stack.length) {
+    const i = stack.pop();
+    if (seen[i]) continue;
+    seen[i] = 1;
+    if (!bg[i] && !isFloor(i)) continue;
+    bg[i] = 1;
+    const x = i % W, y = (i / W) | 0;
+    if (x > 0) stack.push(i - 1);
+    if (x < W - 1) stack.push(i + 1);
+    if (y > FLOOR_Y) stack.push(i - W);
+    if (y < H - 1) stack.push(i + W);
+  }
   for (let i = 0; i < n; i++) {
     const r = data[i * 3], g = data[i * 3 + 1], b = data[i * 3 + 2];
     if (bg[i]) {
