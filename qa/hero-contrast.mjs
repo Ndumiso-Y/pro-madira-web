@@ -10,7 +10,7 @@ const lum = ([r, g, b]) => [r, g, b].map((v) => v / 255).map((v) => (v <= 0.0392
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const browser = await chromium.launch({ channel: 'chrome' });
 let fail = 0;
-for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024], [390, 844], [360, 800]]) {
+for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024], [600, 960], [430, 932], [390, 844], [360, 800]]) {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   await page.goto(base, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);

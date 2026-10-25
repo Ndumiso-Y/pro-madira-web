@@ -9,7 +9,9 @@ const base = process.argv[2] || 'http://127.0.0.1:4310/';
 const TEXT = ['.hero__eyebrow', '.hero__title', '.hero__lead', '.hero__actions', '.hero__tagline'];
 const browser = await chromium.launch({ channel: 'chrome' });
 let worst = 0;
-for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024], [390, 844]]) {
+// ≤640px is excluded: the approved mobile mockup places the flame behind the dark headline on
+// purpose. Mobile legibility is enforced by qa/hero-contrast.mjs instead (WCAG per text line).
+for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024]]) {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   await page.goto(base, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);

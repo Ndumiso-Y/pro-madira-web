@@ -34,3 +34,13 @@ directly paraphrasing the profile. "Draft" = connective copy written for the web
 - "…delivers reliable, practical solutions for a more productive and safer tomorrow"
 
 No awards, clients, certifications beyond B-BBEE, statistics or project claims appear on the page.
+
+## Mobile capability cards (≤640px only)
+| Card | Headline | Description | Source |
+| --- | --- | --- | --- |
+| TMM Spares | Engines, Pumps and Drifters | Plus LHD buckets, hoses, service kits and lubricants. | p.7 |
+| Reconditioning | Refurbishment and Repairs | Engines, hydraulic pumps, drifters, cylinders and line boring. | p.8, p.9 |
+| Ventilation Solutions | Mine Ventilation Materials | Materials for ventilation control in mining operations. | p.11 |
+| Operational Support | Material Handling and Site Support | Hands-on service coordination for mining environments. | p.13 |
+
+Not used from the mobile mockup: "Quality spares for underground mining equipment to keep you moving" (unsupported claim).

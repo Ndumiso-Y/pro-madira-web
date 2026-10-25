@@ -336,7 +336,33 @@ async function rubble() {
   return save(sharp(out), 'pro-madira-solutions-hero-rubble-profile', [960, 1672], { q: 78 });
 }
 
+/* ---------- 4. Mobile foreground: wet ground + dense rock field (1000×640, transparent top) ----------
+   Used only by the ≤640px layout (CSS background inside the mobile media query), so desktop never
+   loads it. Three cover regions, all real photography: right-hand wet ground with its specular
+   sheen, sharp mid-ground rubble, and the out-of-focus foreground rocks below the cover's band. */
+async function rockfield() {
+  const W = 1000, H = 709;
+  // each band is ONE cover region scaled to the full layer width: no tiling, seams or mirror axes
+  const band = async (x, y, w, h, top, fadeTop, { sat = 0.6, bright = 1, blur = 0, contrast = 1 } = {}) => {
+    const th = Math.round(h * (W / w));
+    let img = toSharp(await crop(cover, x, y, w, h)).modulate({ saturation: sat, brightness: bright })
+      .linear(contrast, 128 * (1 - contrast)).resize(W, th);
+    if (blur) img = img.blur(blur);
+    const rows = Math.min(th, H - top);
+    const buf = await img.extract({ left: 0, top: 0, width: W, height: rows }).png().toBuffer();
+    return { input: await withMask(buf, mask(W, rows, (_, yy) => smooth(yy / fadeTop))), left: 0, top };
+  };
+  const out = await sharp({ create: { width: W, height: H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite([
+    await band(620, 1058, 435, 86, 60, 44, { bright: 0.6, contrast: 1.55 }),   // wet ground: darker, sheen kept as highlights
+    await band(700, 1232, 355, 74, 140, 50, { bright: 0.7 }),                  // sharp mid rubble (above the cover's gold line)
+    await band(700, 1240, 355, 100, 240, 90, { bright: 0.55, blur: 1.6 }),     // out-of-focus foreground (same rubble, nearer)
+    await band(0, 1400, 380, 91, 470, 60, { bright: 0.5, blur: 3 }),           // deepest foreground (below the cover's band), covers tall heroes
+  ]).png().toBuffer();
+  return save(sharp(out), 'pro-madira-solutions-hero-rockfield-mobile-profile', [700, 1000], { q: 80 });
+}
+
 await flame();
 await environment();
 await rubble();
+await rockfield();
 console.log('done');

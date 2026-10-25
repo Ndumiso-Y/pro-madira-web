@@ -1,4 +1,4 @@
-2026-10-25T20:36:13.489Z  http://127.0.0.1:4311/
+2026-10-25T22:13:23.264Z  http://127.0.0.1:4311/
 
 PASS  All images load (1440)  — 22 images
 PASS  Every <img> has an alt attribute  — 0 missing
@@ -39,25 +39,25 @@ PASS  No horizontal overflow at 600px  — scrollWidth 600 / clientWidth 600
 PASS  No horizontal overflow at 390px  — scrollWidth 390 / clientWidth 390
 PASS  No horizontal overflow at 360px  — scrollWidth 360 / clientWidth 360
 PASS  Mobile: menu button visible, links hidden
-PASS  Mobile: menu button is touch-sized (≥44px)  — 48×48
+PASS  Mobile: menu button is touch-sized (≥44px)  — 47×45
 PASS  Mobile: menu opens, aria-expanded=true
 PASS  Mobile: focus moves into the open menu  — focused #home
-PASS  Mobile: menu links and hero buttons ≥44px tall  — 56,56,56,56,56,50,54
+PASS  Mobile: menu links and hero buttons ≥44px tall  — 56,56,56,56,56,50,44
 PASS  Mobile: Escape closes menu and returns focus
-PASS  Mobile: menu link navigates and closes menu  — contact top 84px
+PASS  Mobile: menu link navigates and closes menu  — contact top 96px
 PASS  Mobile: tapping outside closes menu
 PASS  Mobile: no console errors
 PASS  Mobile hero: exactly one visible CTA ("Our Services")
 PASS  Carousel: horizontal scroll-snap track  — x mandatory
-PASS  Carousel: card 1 fully visible  — 16..302
-PASS  Carousel: card 2 peeks in from the right  — 314..601
+PASS  Carousel: card 1 fully visible  — 15..320
+PASS  Carousel: card 2 peeks in from the right  — 329..634
 PASS  Carousel: 4 pagination dots visible, first active
-PASS  Carousel: dot targets ≥24px (WCAG 2.2 target size)  — 32×32
+PASS  Carousel: dot targets ≥24px (WCAG 2.2 target size)  — 24×24
 PASS  Carousel: tapping dot 3 brings card 3 into place  — card 3 left 18px
-PASS  Carousel: swipe snaps to the next card and moves the active dot  — {"idx":1,"snappedTo":1,"left":298}
+PASS  Carousel: swipe snaps to the next card and moves the active dot  — {"idx":1,"snappedTo":1,"left":314}
 PASS  Carousel: end of track activates the last dot
-PASS  Carousel: tapping a card explores its service detail  — top 84px
-PASS  Carousel: keyboard focus scrolls the focused card into view  — 87,374,390
+PASS  Carousel: tapping a card explores its service detail  — top 96px
+PASS  Carousel: keyboard focus scrolls the focused card into view  — 70,375,390
 PASS  Carousel: no console errors
 PASS  1440px: approved capability panel, both CTAs, no carousel controls  — {"hiddenExtras":true,"ctas":2,"grid":"grid"}
 PASS  1024px: approved capability panel, both CTAs, no carousel controls  — {"hiddenExtras":true,"ctas":2,"grid":"grid"}

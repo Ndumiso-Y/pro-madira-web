@@ -165,3 +165,55 @@ The only mockup present is the approved desktop one. This build follows the brie
 ## Found, not changed (outside scope)
 The 768 px tablet headline ("Built for Performance", large orange) measures 2.97:1 against the 3:1 large-text minimum, where a cliff passes behind it.
 This is identical in the approved build and needs a tablet-only backdrop fade if it is to be fixed.
+
+---
+
+# Mobile fidelity rebuild (owner request, 26 Oct 2026)
+
+**Design authority:** `docs/reference/approved-mobile-mockup.png` (supplied by the owner). It is measured on a 390px crop
+(`docs/reference/approved-mobile-mockup-390.png`, 2.051 mockup px per CSS px). Comparisons: `qa/screenshots/mobile-fidelity/`.
+Scope: ≤640px only. Desktop and tablet are pixel-identical to the previous approved build: 0 differing values at 1440, 1024 and 768.
+(At 1024 a first capture differed only in late-loading service-card photos; a repeat capture is identical.)
+
+| Element | Mockup (390) | Build (390) |
+| --- | --- | --- |
+| Header | full-bleed, 75px, rounded bottom; logo 25–127; menu 324–371 | full-bleed, 76px, 22px radius; logo 25–123; menu 324–371 |
+| Eyebrow / title / lead | y 104 / 128 / 247 | y 104 / 130 / 252 |
+| CTA | 25–193 × 329–366 | 24–190 × 338–382 (44px touch height) |
+| Machine | whole rig, 12–389, roof 398, wheels 479 | whole rig, 12–389, roof 404, wheels 479 |
+| Card 1 / card 2 | 15–320 × 540–684 / starts 329 | 15–320 × 537–686 / starts 329 |
+| Dots | y 701, round, orange active | y 700–724, round, orange active |
+
+## What changed
+- **Header:** full-bleed white bar (76px, rounded bottom), larger logo, and a 47×45 soft-white menu button. The footer logo is unchanged.
+- **Copy:** 24px gutter, no orange rule, a tighter eyebrow, and a 38px/800 headline locked to three lines ("Built for" / "Performance") at every phone width.
+  The lead is 13.5px; the 12.8px mockup size was raised for readability. There is one CTA.
+- **Machine:** the full company rig at 96.7vw (12px in from the left, reaching the right edge), 22px under the CTA.
+  The reflection is stronger (80% opacity, unblurred) on darker wet ground.
+- **Flame:** the profile-cover flame, 352px tall, rises from under the header down behind the rig. It is rotated 5° and positioned so its gold stays clear of the orange headline line (WCAG check below).
+- **New mobile-only foreground** (`…-hero-rockfield-mobile-profile-{700,1000}.webp`), built from cover photography:
+  wet ground with its specular sheen, sharp mid rubble, then out-of-focus foreground rocks.
+  Each band is a single cover region scaled once, with no tiling or mirror seams. It is anchored to the rig, so the ground starts at the wheels and dark rock sits behind the cards.
+  It is a CSS background inside the mobile media query, so desktop never downloads it.
+- **Backdrop:** the right-hand cliffs are visible from the header down behind the flame. The copy area stays light.
+- **Cards:** smoky frosted glass (white tint at 15→4.5→8%, blur 14px, saturation 1.3, edge highlight, deep shadow) over the dark rock.
+  Layout: a 54px icon box, kicker, two-line headline, three-line description, and a 37px arrow at the right middle. Card 78% wide (305px), 9px gap, 15px snap padding.
+  Inherited row gap removed. Kickers use the full width, so all four cards are 149px (mockup 144).
+- **Dots:** round, 8px grey / 9px orange active, 24px targets.
+
+## Card copy
+The mockup's card copy ("Quality spares for underground mining equipment to keep you moving") is not supported by the profile.
+Mobile cards use verified wording instead: see `content-register.md`.
+
+## Checks
+- **Functional:** 71/71.
+- **Hero contrast** (`qa/hero-contrast.mjs`, worst backdrop pixel per line) at 600, 430, 390 and 360: eyebrow 4.68:1, title 3.12:1 (large), lead ≥6.84:1.
+- **Mobile sections below the hero:** unchanged (0 values at 390, 360 and 430, hero height normalised).
+- **Flame-behind-text** (`qa/text-clearance.mjs`): now covers ≥641px only, because the mockup places the flame behind the dark headline by design. Mobile legibility is enforced by the contrast check.
+
+## Remaining gap
+- **Machine angle:** the mockup's rig is a 3/4 render. Ours is the real side-on photo.
+- **Mountains:** the mockup has dark mountains flanking both sides of the stage. Ours shows the right side only; the left is mist, because the available cliff photography is light and limited.
+- **Reflections:** the mockup's wet-ground reflection has stronger red streaks and specular sparkle than the cover ground can provide.
+- **Flame position:** the flame sits further right than in the mockup, which keeps its gold off the orange headline.
+- **Dots:** there are four dots (four capabilities); the mockup shows three.
