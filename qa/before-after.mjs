@@ -1,15 +1,16 @@
 // Hero refinement QA: captures AFTER shots, builds mockup / before / after sheets, and
 // pixel-compares everything below the hero against the pre-change full-page capture.
-// Usage: node qa/before-after.mjs [baseUrl]
+// Usage: node qa/before-after.mjs [baseUrl] [beforeDir] [afterDir] [fullPageBaselineDir]
 import fs from 'node:fs';
 import sharp from 'sharp';
 import { chromium } from 'playwright';
 
 const base = process.argv[2] || 'http://127.0.0.1:4311/';
+const BEFORE = process.argv[3] || 'hero-before', AFTER = process.argv[4] || 'hero-after', BASELINE = process.argv[5] || 'final';
 const DIR = 'qa/screenshots';
 const MOCKUP = 'D:/Digital Agency/Pro_Madira/approved-homepage-mockup.png.png';
 const SIZES = [[1440, 900], [1024, 768], [390, 844]];
-fs.mkdirSync(`${DIR}/hero-after`, { recursive: true });
+fs.mkdirSync(`${DIR}/${AFTER}`, { recursive: true });
 
 const browser = await chromium.launch({ channel: 'chrome' });
 const heroBottom = {};
@@ -18,7 +19,7 @@ for (const [w, h] of SIZES) {
   await page.goto(base, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   heroBottom[w] = await page.evaluate(() => Math.round(document.querySelector('.hero').getBoundingClientRect().bottom));
-  await page.screenshot({ path: `${DIR}/hero-after/hero-${w}.png` });
+  await page.screenshot({ path: `${DIR}/${AFTER}/hero-${w}.png` });
   if (w !== 1024) {
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 120)); }
@@ -26,7 +27,7 @@ for (const [w, h] of SIZES) {
     });
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(400);
-    await page.screenshot({ path: `${DIR}/hero-after/home-${w}-full.png`, fullPage: true });
+    await page.screenshot({ path: `${DIR}/${AFTER}/home-${w}-full.png`, fullPage: true });
   }
   await page.close();
 }
@@ -40,8 +41,8 @@ async function sheet(w, out) {
     const m = await sharp(f).metadata();
     return sharp(f).extract({ left: 0, top: 0, width: w, height: Math.min(m.height, w >= 1024 ? Math.round(w * 941 / 1672) + 40 : m.height) }).png().toBuffer();
   };
-  tiles.push(['BEFORE (Phase 1)', await crop(`${DIR}/hero-before/hero-${w}.png`)]);
-  tiles.push(['AFTER (photographic hero)', await crop(`${DIR}/hero-after/hero-${w}.png`)]);
+  tiles.push([`BEFORE (${BEFORE})`, await crop(`${DIR}/${BEFORE}/hero-${w}.png`)]);
+  tiles.push([`AFTER (${AFTER})`, await crop(`${DIR}/${AFTER}/hero-${w}.png`)]);
   const vertical = w >= 1024;
   const metas = await Promise.all(tiles.map(([, b]) => sharp(b).metadata()));
   const W = vertical ? w : metas.reduce((s, m) => s + m.width + 12, -12);
@@ -56,11 +57,11 @@ async function sheet(w, out) {
   await sharp({ create: { width: W, height: H, channels: 3, background: '#f05a00' } }).composite(comps).jpeg({ quality: 84 }).toFile(out);
   console.log(out);
 }
-for (const [w] of SIZES) await sheet(w, `${DIR}/hero-after/compare-${w}-mockup-before-after.jpg`);
+for (const [w] of SIZES) await sheet(w, `${DIR}/${AFTER}/compare-${w}-mockup-before-after.jpg`);
 
 // below-hero regression: compare pixels after the hero against the Phase 1 full-page capture
 for (const w of [1440, 390]) {
-  const before = `${DIR}/final/home-${w}-full.png`, after = `${DIR}/hero-after/home-${w}-full.png`;
+  const before = `${DIR}/${BASELINE}/home-${w}-full.png`, after = `${DIR}/${AFTER}/home-${w}-full.png`;
   const [mb, ma] = await Promise.all([sharp(before).metadata(), sharp(after).metadata()]);
   const top = heroBottom[w] + 2, height = Math.min(mb.height, ma.height) - top;
   const grab = (f) => sharp(f).extract({ left: 0, top, width: w, height }).removeAlpha().raw().toBuffer();

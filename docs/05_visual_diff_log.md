@@ -86,3 +86,47 @@ and the transparent logo holds only the small flame mark. The cover raster is th
 8. Mobile: the rig sits on wet ground with rubble below the panel.
 
 Regression: below the hero, 0 px differ from the Phase 1 full-page capture at 1440 and 390 (page heights identical). 56/56 functional checks pass.
+
+---
+
+# Hero precision cleanup (owner request, 25 Oct 2026)
+
+Rollback tag: `checkpoint/before-hero-cleanup`. Evidence: `qa/screenshots/cleanup-before/`, `cleanup-after/`, `cleanup-closeups/`.
+Before close-ups were rendered from the checkpoint tree (exported and served separately; it matched the recorded before capture with 0 differing values).
+
+## 1. Machine cut-out (`scripts/build-images.mjs`)
+The source cut-out is a sharpened studio photo with white background trapped inside the machine. The old key only flood-filled from the image edge.
+New key, in order:
+- Enclosed near-white regions ≥40 px are background (17 gaps: cab window, hose-loop interiors, the wedge behind the feed cylinder, under the boom).
+- Light-grey gaps framed by cable (8-connected, darker-neutral ring, ≥1 core-black neighbour) are background. This added 114 slivers between hydraulic hoses.
+- The sharpening halo ring next to background is absorbed. The floor-shadow rim in the contact band is grown by colour only.
+- Edge pixels within 3 px of background are matted against white (colour-to-alpha), so anti-aliased edges keep their true colour with no white halo.
+- Protected zones (hand-checked source rectangles) keep genuine light parts: feed-beam rails, labels and drill head, feed cylinder chrome rods, boom rod, extinguisher label, work lights.
+
+Machine pixels are never recoloured or redrawn.
+
+Measured on the 1600 px web asset (`qa/cutout-check.mjs`): opaque near-white pixels went from 18,385 to 955. The remaining 71 light pixels at the alpha edge are chrome rods and rail edges against open air.
+
+## 2. Flame and ribbon (`scripts/build-hero-photo.mjs`)
+- Old faults: speckled fragments, a stray grey line and a translucent grey patch, all left over from the cover's own see-through ribbon; plus a flat-cut ribbon top.
+- The flame layer now keeps only the largest connected flame body with its interior holes filled. Its edge is anti-aliased from a smoothed mask, and edge colours are decontaminated from the flame interior. The flame's own pixels are unchanged.
+- The silver ribbon is one continuous vector crescent. Its ends start above the canvas, and its Bézier joins are made tangent-continuous, so there is no kink.
+- Its upper part leans right, and the CSS flame position was nudged so no decorative pixel sits behind hero text (`qa/text-clearance.mjs`: 0 px at 1440/1024/768/390).
+- On mobile and tablet the flame fades out above the buttons.
+
+## 3. Rocks and atmosphere
+Root cause found: the mask helper passed a 1-channel PNG to `joinChannel`, which sharp decodes as sRGB, so **no feathering mask had ever been applied**. This is why the cliff boxes, the hard ground slab and the rubble band edges were visible. Masks are now interleaved as raw RGBA.
+
+With working masks:
+- The cliffs fade softly. Their strength was retuned to match the approved look.
+- The wet ground now reaches the canvas bottom with cross-faded tiles instead of a hard mirror seam.
+- A soft horizon haze was added.
+- The rubble piles start below the cover's own ground strip, and their edges are softened.
+
+## Verification
+56/56 regression checks pass. Below the hero, 0 px differ at 1440 and 390 (page heights unchanged). The build is OK.
+Layers are still independent: environment, rubble, flame, machine + reflection, glass panel, live text.
+
+## Remaining
+- A hair-thin light sliver beside the right cab pillar (source ≈ x 718–722, y 258–300) sits inside the work-light protected zone. If wanted, correct it by hand.
+- The cut-out's chrome rods against open air keep a faint light edge. That is genuine metal, not background.

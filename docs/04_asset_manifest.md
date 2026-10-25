@@ -8,7 +8,7 @@ Web derivatives keep the prepared filename and add the pixel width, e.g. `…-tm
 | --- | --- | --- | --- | --- |
 | Header, contact, footer logo | `branding/pro-madira-solutions-transparent-logo.png` | Verified logo | Trimmed padding, WebP 240/480 + PNG 480 | — |
 | Watermarks, favicon | same logo, flame mark only | Verified logo | Cropped mark, greyscale and low opacity in CSS | — |
-| Hero machine | `enhanced-review/tmm/pro-madira-solutions-red-drill-rig-cutout-wide-03.png` | **Enhanced — review** | White background keyed to transparency, plus a second floor-zone pass removing the warm studio floor between wheels and hoses (refinement pass); machine pixels unaltered; WebP 720/1100/1600 | **Owner approval required before public use.** Same machine as genuine photo `tmm-red-equipment-01.jpeg` |
+| Hero machine | `enhanced-review/tmm/pro-madira-solutions-red-drill-rig-cutout-wide-03.png` | **Enhanced — review** | White background keyed to transparency, including enclosed gaps and cable slivers, with an edge colour-to-alpha matte and hand-checked protected zones for genuine light parts (cleanup pass, see diff log); machine pixels unaltered; WebP 720/1100/1600 | **Owner approval required before public use.** Same machine as genuine photo `tmm-red-equipment-01.jpeg` |
 | Hero machine reflection | same file, same WebP | as above | Mirrored in CSS at 30% opacity, blurred and faded | Decorative duplicate (`alt=""`) |
 | Card: TMM & spares | `source-photos/tmm/…-tmm-red-equipment-02.jpeg` | Source photo | Resize only | Operator visible; confirm consent |
 | Card: refurbishment | `source-photos/workshop/…-workshop-welding-01.jpeg` | Source photo | Resize only | Workers masked/helmeted |
