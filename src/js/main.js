@@ -46,6 +46,36 @@
   window.addEventListener('scroll', spy, { passive: true });
   window.addEventListener('resize', spy);
 
+  /* ---- Mobile capability carousel: native scroll-snap, dots follow the swipe ---- */
+  const track = document.querySelector('[data-cap-carousel]');
+  const dots = [...document.querySelectorAll('[data-cap-dots] button')];
+  if (track && dots.length) {
+    const cards = [...track.children];
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const cardStart = (card) => card.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft
+      - parseFloat(getComputedStyle(track).scrollPaddingLeft || 0);
+    const setDot = (index) => dots.forEach((d, i) => {
+      if (i === index) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      // the last card can't reach the snap start, so the end of the track selects it
+      if (max > 0 && track.scrollLeft >= max - 2) { setDot(cards.length - 1); return; }
+      let best = 0;
+      cards.forEach((card, i) => {
+        if (Math.abs(cardStart(card) - track.scrollLeft) < Math.abs(cardStart(cards[best]) - track.scrollLeft)) best = i;
+      });
+      setDot(best);
+    };
+    let frame = 0;
+    track.addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(sync); }, { passive: true });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => {
+      track.scrollTo({ left: cardStart(cards[i]), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      setDot(i);
+    }));
+    window.addEventListener('resize', sync);
+  }
+
   /* ---- Enquiry form: preview only, never sends ---- */
   const form = document.querySelector('[data-enquiry]');
   const status = document.querySelector('[data-enquiry-status]');

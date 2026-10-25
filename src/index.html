@@ -135,13 +135,14 @@
       <!-- 03 CAPABILITY PANEL -->
       <div class="container hero__panel" id="capabilities">
         <h2 class="sr-only">Core capabilities</h2>
-        <ul class="cap-panel">
+        <ul class="cap-panel" data-cap-carousel aria-label="Core capabilities">
           <li class="cap">
             <span class="cap__icon"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></span>
             <div>
               <h3 class="cap__title">TMM Spares</h3>
               <p class="cap__text">Engines, pumps, drifters, LHD buckets and more.</p>
             </div>
+            <a class="cap__go" href="#detail-spares"><span class="sr-only">Explore TMM Spares</span><span class="cap__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
           </li>
           <li class="cap">
             <span class="cap__icon"><svg class="icon" aria-hidden="true"><use href="#i-tools"/></svg></span>
@@ -149,6 +150,7 @@
               <h3 class="cap__title">Reconditioning</h3>
               <p class="cap__text">Refurbishment of engines, pumps, drifters and cylinders.</p>
             </div>
+            <a class="cap__go" href="#detail-refurbishment"><span class="sr-only">Explore Reconditioning</span><span class="cap__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
           </li>
           <li class="cap">
             <span class="cap__icon"><svg class="icon" aria-hidden="true"><use href="#i-fan"/></svg></span>
@@ -156,6 +158,7 @@
               <h3 class="cap__title">Ventilation Solutions</h3>
               <p class="cap__text">Ventilation materials for mine ventilation control.</p>
             </div>
+            <a class="cap__go" href="#detail-ventilation"><span class="sr-only">Explore Ventilation Solutions</span><span class="cap__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
           </li>
           <li class="cap">
             <span class="cap__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
@@ -163,8 +166,15 @@
               <h3 class="cap__title">Operational Support</h3>
               <p class="cap__text">Material handling, site support and service coordination.</p>
             </div>
+            <a class="cap__go" href="#detail-support"><span class="sr-only">Explore Operational Support</span><span class="cap__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
           </li>
         </ul>
+        <div class="cap-dots" data-cap-dots role="group" aria-label="Choose a capability card">
+          <button type="button" aria-label="Show card 1 of 4: TMM Spares" aria-current="true"></button>
+          <button type="button" aria-label="Show card 2 of 4: Reconditioning"></button>
+          <button type="button" aria-label="Show card 3 of 4: Ventilation Solutions"></button>
+          <button type="button" aria-label="Show card 4 of 4: Operational Support"></button>
+        </div>
       </div>
     </section>
 

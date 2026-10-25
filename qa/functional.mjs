@@ -83,7 +83,7 @@ const inView = (page, sel) => page.evaluate((s) => {
     ['CTA: Get a Quote', '.site-nav__cta', '#contact'],
     ['CTA: Our Services', '.hero__actions .btn--primary', '#services'],
     ['CTA: Learn More', '.hero__actions .btn--ghost', '#about'],
-    ['Card: Ventilation Materials', 'a[href="#detail-ventilation"]', '#detail-ventilation'],
+    ['Card: Ventilation Materials', '.service-card__link[href="#detail-ventilation"]', '#detail-ventilation'],
     ['Nav: Home', '.site-nav__list a[href="#home"]', '#home'],
   ]) {
     await page.click(sel);
@@ -158,7 +158,8 @@ for (const w of [1920, 1440, 1280, 1024, 768, 600, 390, 360]) {
   check('Mobile: menu opens, aria-expanded=true', (await vis()) && (await page.getAttribute(toggle, 'aria-expanded')) === 'true');
   const focused = await page.evaluate(() => document.activeElement.getAttribute('href'));
   check('Mobile: focus moves into the open menu', focused === '#home', `focused ${focused}`);
-  const targets = await page.evaluate(() => [...document.querySelectorAll('.site-nav a, .hero__actions a')].map((a) => Math.round(a.getBoundingClientRect().height)));
+  // only rendered controls (the secondary hero CTA is intentionally hidden on mobile)
+  const targets = await page.evaluate(() => [...document.querySelectorAll('.site-nav a, .hero__actions a')].filter((a) => a.getClientRects().length).map((a) => Math.round(a.getBoundingClientRect().height)));
   check('Mobile: menu links and hero buttons ≥44px tall', targets.every((h) => h >= 44), targets.join(','));
   await page.keyboard.press('Escape');
   const afterEsc = await page.evaluate(() => document.activeElement.hasAttribute('data-nav-toggle'));
@@ -172,6 +173,75 @@ for (const w of [1920, 1440, 1280, 1024, 768, 600, 390, 360]) {
   await page.mouse.click(200, 700);
   check('Mobile: tapping outside closes menu', !(await vis()));
   check('Mobile: no console errors', consoleErrors.length === 0, consoleErrors.join(' | '));
+  await page.close();
+}
+
+/* ---------- Mobile hero: single CTA + capability carousel (390) ---------- */
+{
+  const { page, consoleErrors } = await open(390, 844);
+  const vis = (sel) => page.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').length, sel);
+  check('Mobile hero: exactly one visible CTA ("Our Services")', (await vis('.hero__actions .btn')) === 1 && (await page.isVisible('.hero__actions .btn--primary')));
+  const geo = await page.evaluate(() => {
+    const t = document.querySelector('[data-cap-carousel]'), cs = getComputedStyle(t);
+    const c = [...t.children].map((e) => e.getBoundingClientRect());
+    return { snap: cs.scrollSnapType, scrollable: t.scrollWidth > t.clientWidth, c1: [c[0].left, c[0].right], c2: [c[1].left, c[1].right], vw: innerWidth };
+  });
+  check('Carousel: horizontal scroll-snap track', geo.scrollable && /x/.test(geo.snap) && /mandatory/.test(geo.snap), geo.snap);
+  check('Carousel: card 1 fully visible', geo.c1[0] >= 0 && geo.c1[1] <= geo.vw, geo.c1.map(Math.round).join('..'));
+  check('Carousel: card 2 peeks in from the right', geo.c2[0] < geo.vw - 40 && geo.c2[1] > geo.vw, geo.c2.map(Math.round).join('..'));
+  check('Carousel: 4 pagination dots visible, first active', (await vis('[data-cap-dots] button')) === 4 &&
+    (await page.getAttribute('[data-cap-dots] button:nth-child(1)', 'aria-current')) === 'true');
+  const dotSize = await page.evaluate(() => { const r = document.querySelector('[data-cap-dots] button').getBoundingClientRect(); return [r.width, r.height]; });
+  check('Carousel: dot targets ≥24px (WCAG 2.2 target size)', dotSize[0] >= 24 && dotSize[1] >= 24, dotSize.join('×'));
+  // dot tap → card 3 snaps in, dot 3 active
+  await page.click('[data-cap-dots] button:nth-child(3)');
+  await page.waitForFunction(() => { const t = document.querySelector('[data-cap-carousel]'); return Math.abs(t.children[2].getBoundingClientRect().left - 16) < 3; }, null, { timeout: 4000 }).catch(() => {});
+  const third = await page.evaluate(() => Math.round(document.querySelector('[data-cap-carousel]').children[2].getBoundingClientRect().left));
+  check('Carousel: tapping dot 3 brings card 3 into place', Math.abs(third - 16) < 3 && (await page.getAttribute('[data-cap-dots] button:nth-child(3)', 'aria-current')) === 'true', `card 3 left ${third}px`);
+  // horizontal swipe gesture (trackpad/wheel delta) → snaps to a card and the dots follow
+  await page.evaluate(() => document.querySelector('[data-cap-carousel]').scrollTo({ left: 0, behavior: 'instant' }));
+  await page.waitForTimeout(200);
+  const box = await page.locator('[data-cap-carousel]').boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.wheel(220, 0);
+  await page.waitForTimeout(900);
+  const swiped = await page.evaluate(() => {
+    const t = document.querySelector('[data-cap-carousel]');
+    const idx = [...document.querySelectorAll('[data-cap-dots] button')].findIndex((d) => d.getAttribute('aria-current') === 'true');
+    const snappedTo = [...t.children].findIndex((c) => Math.abs(c.getBoundingClientRect().left - 16) < 3);
+    return { idx, snappedTo, left: Math.round(t.scrollLeft) };
+  });
+  check('Carousel: swipe snaps to the next card and moves the active dot', swiped.snappedTo === 1 && swiped.idx === 1, JSON.stringify(swiped));
+  // end of track selects the last dot
+  await page.evaluate(() => { const t = document.querySelector('[data-cap-carousel]'); t.scrollTo({ left: t.scrollWidth, behavior: 'instant' }); });
+  await page.waitForTimeout(300);
+  check('Carousel: end of track activates the last dot', (await page.getAttribute('[data-cap-dots] button:nth-child(4)', 'aria-current')) === 'true');
+  // card explore link
+  await page.evaluate(() => document.querySelector('[data-cap-carousel]').scrollTo({ left: 0, behavior: 'instant' }));
+  // tap the card body (over its title): the stretched explore link makes the whole card the target
+  await page.locator('.cap:nth-child(1)').click({ position: { x: 60, y: 90 } });
+  await waitScroll(page);
+  const v = await inView(page, '#detail-spares');
+  check('Carousel: tapping a card explores its service detail', (await page.evaluate(() => location.hash)) === '#detail-spares' && v.ok, `top ${v.top}px`);
+  // keyboard: tabbing to a card link keeps it in view
+  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.focus('.cap:nth-child(4) .cap__go');
+  await page.waitForTimeout(400);
+  const kb = await page.evaluate(() => { const r = document.querySelector('.cap:nth-child(4)').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), innerWidth]; });
+  check('Carousel: keyboard focus scrolls the focused card into view', kb[0] >= 0 && kb[1] <= kb[2] + 1, kb.join(','));
+  check('Carousel: no console errors', consoleErrors.length === 0, consoleErrors.join(' | '));
+  await page.close();
+}
+
+/* ---------- Desktop / tablet keep the approved layout ---------- */
+for (const w of [1440, 1024, 768]) {
+  const { page } = await open(w);
+  const r = await page.evaluate(() => ({
+    hiddenExtras: [...document.querySelectorAll('.cap__go, .cap-dots')].every((e) => !e.getClientRects().length),
+    ctas: [...document.querySelectorAll('.hero__actions .btn')].filter((e) => e.getClientRects().length).length,
+    grid: getComputedStyle(document.querySelector('.cap-panel')).display,
+  }));
+  check(`${w}px: approved capability panel, both CTAs, no carousel controls`, r.hiddenExtras && r.ctas === 2 && r.grid === 'grid', JSON.stringify(r));
   await page.close();
 }
 

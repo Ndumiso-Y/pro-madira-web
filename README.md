@@ -14,7 +14,7 @@ npm install            # dev tooling only: sharp, playwright, font package
 npm run dev            # serves src/  at http://localhost:4310/
 npm run build          # verifies every file/anchor reference, copies src/ -> dist/
 npm run preview        # serves dist/ at http://localhost:4310/
-npm run qa:test        # 56 functional / a11y / overflow / contrast checks in Chrome
+npm run qa:test        # 71 functional / a11y / overflow / contrast / carousel checks in Chrome
 npm run qa:screens     # screenshots at 1440, 1024, 768, 390 into qa/screenshots/final
 ```
 

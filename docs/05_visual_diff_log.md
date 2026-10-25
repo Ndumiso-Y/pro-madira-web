@@ -130,3 +130,38 @@ Layers are still independent: environment, rubble, flame, machine + reflection, 
 ## Remaining
 - A hair-thin light sliver beside the right cab pillar (source ≈ x 718–722, y 258–300) sits inside the work-light protected zone. If wanted, correct it by hand.
 - The cut-out's chrome rods against open air keep a faint light edge. That is genuine metal, not background.
+
+---
+
+# Mobile hero implementation (owner request, 25 Oct 2026)
+
+Rollback tag: `checkpoint/before-mobile-hero`. Scope: ≤640 px only. Desktop (≥1024) and tablet (641–1023) are locked.
+
+**Design authority:** the brief refers to a "selected winning mobile mockup", but no mobile mockup file exists in the project folder.
+The only mockup present is the approved desktop one. This build follows the brief's written direction; compare it against the mockup once that file is supplied.
+
+## What changed at ≤640 px
+- **CTA:** one CTA ("Our Services"). The secondary "Learn More" is hidden on mobile only, and stays in the DOM for desktop.
+- **Machine stage:** the rig is rendered at 152vw (≈1.5× the previous size). It bleeds off the right edge, so the drill feed runs out of frame.
+  The profile flame (46% of the rig width) rises behind the cab, with its top fading out under the CTA.
+- **Backdrop:** pinned to the hero bottom edge at a fixed 1100px height, so the photographic horizon sits 30px above the wheels at every phone width (≈50px at 600–640).
+  The crop is shifted right (90%) to bring the cliffs in. It is transparent behind the copy block, so the text reads on light mist.
+- **Capability carousel:** the four existing cards become a native scroll-snap track.
+  - Each card is a glass card at 80% width, so card 2 peeks.
+  - Each card carries an icon, title, summary and an arrow cue. The whole card is the tap target, linking to its service detail.
+  - Four pagination dots (32×32 targets): the active dot follows swipes, tapping a dot scrolls its card into place, and the end of the track selects the last dot.
+  - Reduced motion: dot scrolling is instant. Keyboard: tabbing to a card brings it into view, with a visible focus ring.
+- **Layers kept separate for future motion:** environment, rubble, flame, machine + reflection, glass cards, text, CTA.
+
+## Verification
+- **Desktop and tablet unchanged:**
+  - 1024 and 768: full page identical, 0 px differ.
+  - 1440: 0 px differ on a repeat capture. A first capture differed in one service-card image that decoded late; the same build captured twice also differed, proving it was capture timing.
+- **Mobile below the hero unchanged** (`qa/below-hero-diff.mjs`, hero height normalised in both builds): 0 differing values at 390, 360 and 430.
+- **Functional:** 71/71 pass (56 original + 15 new carousel/breakpoint checks). No horizontal overflow from 360 to 1920.
+- **Flame behind text** (`qa/text-clearance.mjs`): 0 px at 1440/1024/768/390.
+- **Hero copy contrast** (`qa/hero-contrast.mjs`, worst backdrop pixel per text line), mobile 390/360: eyebrow 5.46:1, title 3.26:1 (large), lead 7.90–9.10:1.
+
+## Found, not changed (outside scope)
+The 768 px tablet headline ("Built for Performance", large orange) measures 2.97:1 against the 3:1 large-text minimum, where a cliff passes behind it.
+This is identical in the approved build and needs a tablet-only backdrop fade if it is to be fixed.
