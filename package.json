@@ -1,0 +1,20 @@
+{
+  "name": "pro-madira-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pro Madira Solutions — Phase 1 static responsive landing page (Embark Digitals).",
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/build-images.mjs && node scripts/generate-terrain.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs src",
+    "preview": "node scripts/serve.mjs dist",
+    "qa:screens": "node qa/capture.mjs",
+    "qa:test": "node qa/functional.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "5.1.1",
+    "playwright": "1.49.1",
+    "sharp": "0.33.5"
+  }
+}

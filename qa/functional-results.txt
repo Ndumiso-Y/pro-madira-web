@@ -1,0 +1,60 @@
+2026-10-25T15:13:57.715Z  http://127.0.0.1:4311/
+
+PASS  All images load (1440)  — 20 images
+PASS  Every <img> has an alt attribute  — 0 missing
+PASS  No failed network requests
+PASS  No console errors
+PASS  Exactly one h1  — found 1
+PASS  Heading levels do not skip  — h1→h2→h3 order
+PASS  html lang set  — en-ZA
+PASS  Landmarks header/nav/main/footer present
+PASS  SEO title + meta description present  — title 79 chars, description 229 chars
+PASS  JSON-LD structured data parses
+PASS  Every form control has a <label>
+PASS  All in-page links have targets
+PASS  Nav: Services scrolls to #services  — hash #services, target top 96px
+PASS  Nav: Capabilities scrolls to #capabilities  — hash #capabilities, target top 96px
+PASS  Nav: About scrolls to #about  — hash #about, target top 96px
+PASS  Nav: Contact scrolls to #contact  — hash #contact, target top 96px
+PASS  CTA: Get a Quote scrolls to #contact  — hash #contact, target top 96px
+PASS  CTA: Our Services scrolls to #services  — hash #services, target top 96px
+PASS  CTA: Learn More scrolls to #about  — hash #about, target top 96px
+PASS  Card: Ventilation Materials scrolls to #detail-ventilation  — hash #detail-ventilation, target top 96px
+PASS  Nav: Home scrolls to #home  — hash #home, target top 0px
+PASS  Scroll-spy marks the section in view  — aria-current on #about
+PASS  Click-to-call link  — tel:+27148800550
+PASS  Email link  — mailto:info@promadirasolutions.co.za
+PASS  Keyboard: first Tab focuses skip link and it works  — focused .skip-link, hash #main
+PASS  Visible focus style on links  — solid 3px
+PASS  Form: empty submit flags required fields  — name,email,message
+PASS  Form: valid submit states nothing was sent  — Preview only — nothing has been sent. This form is not connected yet. Please email info@promadirasolutions.co.za or call +27 14 880 0550.
+PASS  Form: no data request or navigation on submit  — 0 POST/fetch/xhr/document requests, url unchanged: true
+PASS  Form: labelled "not sent" before use
+PASS  No horizontal overflow at 1920px  — scrollWidth 1920 / clientWidth 1920
+PASS  No horizontal overflow at 1440px  — scrollWidth 1440 / clientWidth 1440
+PASS  No horizontal overflow at 1280px  — scrollWidth 1280 / clientWidth 1280
+PASS  No horizontal overflow at 1024px  — scrollWidth 1024 / clientWidth 1024
+PASS  No horizontal overflow at 768px  — scrollWidth 768 / clientWidth 768
+PASS  No horizontal overflow at 600px  — scrollWidth 600 / clientWidth 600
+PASS  No horizontal overflow at 390px  — scrollWidth 390 / clientWidth 390
+PASS  No horizontal overflow at 360px  — scrollWidth 360 / clientWidth 360
+PASS  Mobile: menu button visible, links hidden
+PASS  Mobile: menu button is touch-sized (≥44px)  — 48×48
+PASS  Mobile: menu opens, aria-expanded=true
+PASS  Mobile: focus moves into the open menu  — focused #home
+PASS  Mobile: menu links and hero buttons ≥44px tall  — 56,56,56,56,56,50,48,48
+PASS  Mobile: Escape closes menu and returns focus
+PASS  Mobile: menu link navigates and closes menu  — contact top 84px
+PASS  Mobile: tapping outside closes menu
+PASS  Mobile: no console errors
+PASS  Contrast: Body text #3a3c41 on white  — 11.04:1 (needs 4.5:1)
+PASS  Contrast: Hero lead #3a3c41 on mist #ebebec  — 9.26:1 (needs 4.5:1)
+PASS  Contrast: Headline orange #cf6206 on mist (large text)  — 3.26:1 (needs 3:1)
+PASS  Contrast: Small orange text #b4520a on white  — 5.06:1 (needs 4.5:1)
+PASS  Contrast: Button white on #a94c04 (gradient end)  — 5.64:1 (needs 4.5:1)
+PASS  Contrast: Button white on #c9650a (gradient start, bold)  — 3.93:1 (needs 3:1)
+PASS  Contrast: Panel text #d3d4d7 on #2c2d30  — 9.29:1 (needs 4.5:1)
+PASS  Contrast: Gold #f6ad2a on charcoal #131417  — 9.59:1 (needs 4.5:1)
+PASS  Contrast: Eyebrow #5b5e64 on white  — 6.50:1 (needs 4.5:1)
+
+56/56 checks passed
