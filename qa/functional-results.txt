@@ -1,4 +1,4 @@
-2026-10-25T22:13:23.264Z  http://127.0.0.1:4311/
+2026-10-25T23:39:29.488Z  http://127.0.0.1:4320/
 
 PASS  All images load (1440)  — 22 images
 PASS  Every <img> has an alt attribute  — 0 missing

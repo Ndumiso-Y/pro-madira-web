@@ -564,10 +564,11 @@ address { font-style: normal; }
     opacity: .8; filter: saturate(.95) brightness(.82);
     -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 70%); mask-image: linear-gradient(to top, #000 0%, transparent 70%);
   }
-  /* flame: large ribbon sweeping from under the header down behind the rig, right-hand side */
+  /* flame: large ribbon sweeping from under the header down behind the rig, right-hand side.
+     Drawn at the artwork's own 674:832 proportions, so its curves are not stretched */
   .hero__flame {
     --flame-h: 352px;
-    left: var(--flame-x, 160px); width: calc(var(--flame-h) * .86); height: var(--flame-h);
+    left: var(--flame-x, 160px); width: calc(var(--flame-h) * 674 / 832); height: var(--flame-h);
     bottom: calc(var(--vis-w) * .20125 - 14px);
     transform: rotate(var(--flame-rot, 5deg)); transform-origin: 50% 100%;
     -webkit-mask-image: none; mask-image: none;
