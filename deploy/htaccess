@@ -1,0 +1,35 @@
+# Production rules for Apache / LiteSpeed hosting.
+# Copied to dist/.htaccess by `npm run build -- --site=https://__HOST__/`.
+# MERGE these into the host's existing public_html/.htaccess: keep any lines the control panel
+# manages (PHP handler blocks, password protection until go-live). Never overwrite it blindly.
+
+Options -Indexes
+DirectoryIndex index.html
+
+# One canonical address: HTTPS, bare domain (www -> __HOST__)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://__HOST__%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Assets are not fingerprinted, so CSS/JS stay short-lived; the page itself always revalidates.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType text/javascript "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
